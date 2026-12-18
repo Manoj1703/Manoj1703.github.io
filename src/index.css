@@ -1,0 +1,376 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Theme tokens. Blueprint is the default; Paper swaps every variable at once. */
+:root,
+[data-mode='blueprint'] {
+  --bg: #0b0d12;
+  --fg: #f2f0eb;
+  --line: #2a3140;
+  --accent: #3d5afe;
+  --signal: #c6ff3d;
+  --warm: #ff5a36;
+  --muted: #9aa0ab;
+  --card: #11141b;
+  --grid-alpha: 1;
+  color-scheme: dark;
+}
+[data-mode='paper'] {
+  --bg: #f2f0eb;
+  --fg: #0b0d12;
+  --line: #d6d2c8;
+  --accent: #3d5afe;
+  --signal: #1f7a1f;
+  --warm: #ff5a36;
+  --muted: #5a5f69;
+  --card: #e9e6df;
+  --grid-alpha: 0;
+  color-scheme: light;
+}
+
+:root {
+  --ease: cubic-bezier(0.16, 1, 0.3, 1);
+  --gutter: 5vw;
+}
+
+html {
+  background: var(--bg);
+  color: var(--fg);
+  transition: background-color 0.6s var(--ease), color 0.6s var(--ease);
+}
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+
+body {
+  margin: 0;
+  font-family: 'General Sans', 'Inter Variable', system-ui, sans-serif;
+  font-size: 18px;
+  line-height: 1.5;
+  overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
+}
+* {
+  min-width: 0;
+}
+::selection {
+  background: var(--accent);
+  color: #fff;
+}
+/* No double-tap zoom delay on controls; focus rings replace the tap flash. */
+a, button, label, input, textarea, select, summary {
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+/* Faint 12-column blueprint grid behind everything. */
+.bp-grid {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  opacity: calc(var(--grid-alpha) * 0.55);
+  transition: opacity 0.6s var(--ease);
+  background-image: linear-gradient(to right, var(--line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--line) 1px, transparent 1px);
+  background-size: calc((100vw - 2 * var(--gutter)) / 12) 96px;
+  background-position: var(--gutter) 0;
+  mask-image: radial-gradient(ellipse at 50% 40%, #000 30%, transparent 85%);
+}
+
+.display {
+  font-family: 'Clash Display', 'Archivo Variable', system-ui, sans-serif;
+  font-weight: 700;
+  font-stretch: 112%;
+  text-transform: uppercase;
+  line-height: 0.9;
+  letter-spacing: -0.02em;
+}
+.hud {
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+.wrap {
+  padding-left: var(--gutter);
+  padding-right: var(--gutter);
+}
+
+/* "+" crosshair marks at section corners */
+.cross {
+  position: absolute;
+  width: 13px;
+  height: 13px;
+  color: var(--muted);
+}
+.cross::before,
+.cross::after {
+  content: '';
+  position: absolute;
+  background: currentColor;
+}
+.cross::before {
+  left: 6px;
+  top: 0;
+  width: 1px;
+  height: 13px;
+}
+.cross::after {
+  top: 6px;
+  left: 0;
+  height: 1px;
+  width: 13px;
+}
+
+/* ---------- Button and link patterns (one per element) ---------- */
+
+/* Rolling letters (Lusion) */
+.roll {
+  display: inline-flex;
+  overflow: hidden;
+  vertical-align: bottom;
+  line-height: 1.15;
+}
+.roll .ch {
+  position: relative;
+  display: inline-block;
+  transition: transform 0.35s var(--ease);
+  transition-delay: calc(var(--i) * 0.02s);
+  white-space: pre;
+}
+.roll .ch::after {
+  content: attr(data-ch);
+  position: absolute;
+  left: 0;
+  top: 100%;
+}
+.roll-host:hover .roll .ch,
+.roll-host:focus-visible .roll .ch {
+  transform: translateY(-100%);
+}
+
+/* Mask wipe (Noomo) */
+.mask-btn > span:first-child {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6em;
+  white-space: nowrap;
+}
+.mask-btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6em;
+  padding: 0.85em 1.4em;
+  border: 1px solid var(--fg);
+  border-radius: 999px;
+  overflow: hidden;
+  font-weight: 500;
+  font-size: 16px;
+  min-height: 44px;
+}
+.mask-btn .mask {
+  position: absolute;
+  inset: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6em;
+  background: var(--fg);
+  color: var(--bg);
+  clip-path: inset(0 100% 0 0);
+  transition: clip-path 0.35s var(--ease);
+}
+.mask-btn:hover .mask,
+.mask-btn:focus-visible .mask {
+  clip-path: inset(0 0 0 0);
+}
+.mask-btn.leaving .mask {
+  clip-path: inset(0 0 0 100%);
+}
+
+/* Arrow slide-in pill (Lusion) */
+.pill {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5em;
+  padding: 0.7em 1.3em;
+  min-height: 44px;
+  border-radius: 999px;
+  background: var(--fg);
+  color: var(--bg);
+  font-weight: 500;
+  font-size: 15px;
+  overflow: hidden;
+  transition: background-color 0.35s var(--ease), color 0.35s var(--ease);
+}
+.pill .arr {
+  position: absolute;
+  left: 1em;
+  transform: translateX(-2.2em);
+  opacity: 0;
+  transition: transform 0.35s var(--ease), opacity 0.35s var(--ease);
+}
+.pill .lbl {
+  transition: transform 0.35s var(--ease);
+}
+.pill:hover,
+.pill:focus-visible {
+  background: var(--accent);
+  color: #fff;
+}
+.pill:hover .lbl,
+.pill:focus-visible .lbl {
+  transform: translateX(12px);
+}
+.pill:hover .arr,
+.pill:focus-visible .arr {
+  transform: translateX(-0.2em);
+  opacity: 1;
+}
+
+/* Spring bounce (Maná) */
+.spring {
+  transition: transform 0.5s cubic-bezier(0.34, 1.8, 0.5, 1);
+}
+.spring:active {
+  transform: scale(0.94);
+  transition-duration: 0.12s;
+}
+
+/* Accordion arrow (Noomo) */
+.acc-row {
+  transition: background-color 0.35s var(--ease);
+}
+.acc-row:hover {
+  background: color-mix(in srgb, var(--line) 60%, transparent);
+}
+.acc-arrow {
+  transition: transform 0.35s var(--ease);
+}
+.acc-row:hover .acc-arrow {
+  transform: translateX(6px);
+}
+.acc-row[aria-expanded='true'] .acc-arrow {
+  transform: rotate(90deg);
+}
+
+/* Underline draw */
+.uline {
+  background: linear-gradient(currentColor, currentColor) no-repeat right bottom / 0 1px;
+  background-origin: content-box; /* keeps the underline under the text when links get padding for tap size */
+  transition: background-size 0.35s var(--ease);
+}
+.uline:hover,
+.uline:focus-visible {
+  background-position: left bottom;
+  background-size: 100% 1px;
+}
+
+/* Line reveal helper: children slide up out of a mask */
+.line-mask {
+  display: block;
+  overflow: hidden;
+  padding-bottom: 0.06em;
+}
+.line-mask > span {
+  display: block;
+}
+
+/* Custom cursor */
+.cursor-dot,
+.cursor-ring {
+  position: fixed;
+  left: 0;
+  top: 0;
+  pointer-events: none;
+  z-index: 9999;
+  mix-blend-mode: difference;
+  border-radius: 999px;
+}
+.cursor-dot {
+  width: 10px;
+  height: 10px;
+  margin: -5px 0 0 -5px;
+  background: #fff;
+}
+.cursor-ring {
+  width: 36px;
+  height: 36px;
+  margin: -18px 0 0 -18px;
+  border: 1px solid #fff;
+  display: grid;
+  place-items: center;
+  font: 600 11px/1 'JetBrains Mono', monospace;
+  letter-spacing: 0.06em;
+  color: #000;
+  transition: width 0.35s var(--ease), height 0.35s var(--ease), margin 0.35s var(--ease),
+    background-color 0.35s var(--ease);
+}
+.cursor-ring.big ~ .cursor-dot {
+  opacity: 0; /* don't cover the GRAB / VIEW label */
+}
+.cursor-ring.big {
+  width: 96px;
+  height: 96px;
+  margin: -48px 0 0 -48px;
+  background: #fff;
+}
+@media (hover: none), (pointer: coarse) {
+  .cursor-dot,
+  .cursor-ring {
+    display: none;
+  }
+}
+html.has-cursor,
+html.has-cursor a,
+html.has-cursor button {
+  cursor: none;
+}
+html.has-cursor input,
+html.has-cursor textarea {
+  cursor: text;
+}
+
+@keyframes pulse {
+  0%,
+  100% {
+    box-shadow: 0 0 0 0 color-mix(in srgb, var(--signal) 60%, transparent);
+  }
+  50% {
+    box-shadow: 0 0 0 6px transparent;
+  }
+}
+.pulse {
+  animation: pulse 1.8s ease-in-out infinite;
+}
+@keyframes marquee {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.15s !important;
+    transition-delay: 0s !important;
+  }
+}

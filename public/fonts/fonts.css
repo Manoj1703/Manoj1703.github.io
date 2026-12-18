@@ -1,0 +1,10 @@
+/*
+  Clash Display and General Sans (free, from fontshare.com) are the spec fonts.
+  Not linked yet, because the .woff2 files are missing and every visit would request them for nothing.
+  To switch them on: put the three .woff2 files in this folder, add
+  <link rel="stylesheet" href="./fonts/fonts.css" /> back to index.html, and add the families to the
+  document.fonts.load list in src/main.tsx. Until then Archivo (wide) and Inter stand in.
+*/
+@font-face { font-family: 'Clash Display'; src: url('ClashDisplay-Bold.woff2') format('woff2'); font-weight: 700; font-display: swap; }
+@font-face { font-family: 'General Sans'; src: url('GeneralSans-Regular.woff2') format('woff2'); font-weight: 400; font-display: swap; }
+@font-face { font-family: 'General Sans'; src: url('GeneralSans-Medium.woff2') format('woff2'); font-weight: 500; font-display: swap; }
