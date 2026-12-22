@@ -39,7 +39,7 @@ function CaseStudyPage({ project: p }: { project: Project }) {
   const i = projects.findIndex((x) => x.slug === p.slug)
   const next = projects[(i + 1) % projects.length]
   const facts: [string, string][] = [
-    ['Client', p.title],
+    [p.kind.startsWith('Concept') ? 'Concept' : 'Project', p.title],
     ['Year', p.year],
     ['Role', p.role],
     ['Stack', p.stack],
@@ -89,13 +89,15 @@ function CaseStudyPage({ project: p }: { project: Project }) {
             </div>
           ))}
         </dl>
-        <p className="hud mt-5 flex max-w-3xl items-start gap-3 text-[11px] leading-relaxed text-muted">
-          <span aria-hidden className="mt-[5px] h-1.5 w-1.5 shrink-0 rounded-full bg-warm" />
-          <span>
-            <span className="text-warm">Concept project.</span> A self-initiated brief showing how I would approach a business like
-            this. Not paid client work: the business, names and figures are illustrative.
-          </span>
-        </p>
+        {p.kind.startsWith('Concept') && (
+          <p className="hud mt-5 flex max-w-3xl items-start gap-3 text-[11px] leading-relaxed text-muted">
+            <span aria-hidden className="mt-[5px] h-1.5 w-1.5 shrink-0 rounded-full bg-warm" />
+            <span>
+              <span className="text-warm">Concept project.</span> A self-initiated brief showing how I would approach a business like
+              this. Not paid client work: the business, names and figures are illustrative.
+            </span>
+          </p>
+        )}
       </section>
 
       {/* Problem */}
@@ -121,7 +123,7 @@ function CaseStudyPage({ project: p }: { project: Project }) {
       </Block>
 
       {/* Results */}
-      <Block n="04" title="Results" wide>
+      <Block n="04" title={p.kind.startsWith('Concept') ? 'What the design changes' : 'Results'} wide>
         <Results results={p.results} />
         <div className="mt-16 border-t border-line pt-6">
           <RollLink onClick={backToWork} className="hud min-h-[44px] text-muted hover:text-fg">← Back to all work</RollLink>
